@@ -17,12 +17,12 @@ Kotlin SDK for Wear OS companion apps that communicate with `@capgo/capacitor-wa
     project(':capgo-watch-sdk').projectDir = file('../path/to/capacitor-watch/watch-sdk/wearos')
     ```
 
-    Your Wear project root must resolve both the Android Gradle Plugin and the Kotlin Android plugin without versions in this library module. For example in the root `plugins` / `pluginManagement` block:
+    This library module applies `com.android.library` without a version and relies on the built-in Kotlin support of the Android Gradle Plugin 9, so your Wear project root must resolve AGP 9.4.1 or newer (Gradle 9.8.2 or newer). Do not apply `org.jetbrains.kotlin.android` to this module. For example in the root `plugins` / `pluginManagement` block:
 
     ```gradle
     plugins {
-        id 'com.android.application' version '8.13.0' apply false
-        id 'org.jetbrains.kotlin.android' version '2.1.10' apply false
+        id 'com.android.application' version '9.4.1' apply false
+        id 'com.android.library' version '9.4.1' apply false
     }
     ```
 
