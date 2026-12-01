@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "CapgoWatchSDK",
-    platforms: [.iOS(.v15), .watchOS(.v9)],
+    platforms: [.iOS(.v16), .watchOS(.v9)],
     products: [
         .library(
             name: "CapgoWatchSDK",
