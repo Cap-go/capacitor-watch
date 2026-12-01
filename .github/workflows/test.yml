@@ -20,7 +20,8 @@ jobs:
         run: |
           set -euo pipefail
           # Capacitor 9: plugins depend on ionic-team/capacitor.git 9.x, capacitor-swift-pm is gone.
-          files=$(git ls-files 'Package.swift' '*/Package.swift' | grep -v -E '(^|/)example-app/' || true)
+          # watch-sdk/Package.swift is the standalone watchOS SDK and has no Capacitor dependency.
+          files=$(git ls-files 'Package.swift' '*/Package.swift' | grep -v -E '(^|/)(example-app|watch-sdk)/' || true)
           if [ -z "$files" ]; then
             echo "No Package.swift found"
             exit 1
