@@ -1,6 +1,6 @@
 # @capgo/capacitor-watch: Apple Watch + Wear OS
 
-**`@capgo/capacitor-watch`**: Capacitor 8 plugin for bidirectional phone and watch messaging on **iOS (Apple Watch)** and **Android (Wear OS)**.
+**`@capgo/capacitor-watch`**: Capacitor 9 plugin for bidirectional phone and watch messaging on **iOS (Apple Watch)** and **Android (Wear OS)**.
 
 Talk to a companion watch app from your Capacitor app: send messages, sync state and receive replies, with Apple Watch on iOS and Wear OS on Android.
 
@@ -53,7 +53,7 @@ Guide: [Phone to watch replies and received state](https://capgo.app/docs/plugin
 
 ## Why Capacitor Watch?
 
-The Capacitor 8 plugin for **bidirectional watch communication on iOS and Android**:
+The Capacitor 9 plugin for **bidirectional watch communication on iOS and Android**:
 
 - **Two-way messaging** - Phone and Apple Watch (WatchConnectivity) and phone and Wear OS (Data Layer)
 - **Application context** - Sync app state with latest-value-only semantics
@@ -73,13 +73,26 @@ The most complete doc is available here: https://capgo.app/docs/plugins/watch/
 
 | Plugin version | Capacitor compatibility | Maintained |
 | -------------- | ----------------------- | ---------- |
-| v9.\*.\*       | v9.\*.\* (beta)         | Prerelease |
-| v8.\*.\*       | v8.\*.\*                | ✅          |
+| v9.\*.\* | v9.\*.\* | ✅ |
+| v8.\*.\* | v8.\*.\* | On demand |
 | v7.\*.\*       | v7.\*.\*                | On demand   |
 | v6.\*.\*       | v6.\*.\*                | ❌          |
 | v5.\*.\*       | v5.\*.\*                | ❌          |
 
-> **Note:** The major version of this plugin follows the major version of Capacitor. Use the version that matches your Capacitor installation (e.g., plugin v8 for Capacitor 8). Only the latest major version is actively maintained.
+> **Note:** The major version of this plugin follows the major version of Capacitor. Use the version that matches your Capacitor installation (e.g., plugin v9 for Capacitor 9). Only the latest major version is actively maintained.
+
+## Migrating from v8 to v9
+
+v9 of `@capgo/capacitor-watch` targets Capacitor 9. Update Capacitor and this plugin together, then sync the native projects:
+
+```bash
+npm install @capacitor/core@^9.0.0 @capacitor/cli@^9.0.0 @capacitor/ios@^9.0.0 @capacitor/android@^9.0.0 @capgo/capacitor-watch@^9.0.0
+npx cap sync
+```
+
+Capacitor 9 needs Node.js 24+, iOS 16+ (Xcode 27) and Android minSdk 26 / compileSdk 37. Follow the official [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) for the app side changes.
+
+No plugin API was removed: the JavaScript API of v9 is the same as v8.
 
 ## Install
 
@@ -104,7 +117,7 @@ npx cap sync
 
 ## Requirements
 
-- **iOS**: iOS 15.0+ (Capacitor 8 minimum). WatchConnectivity capability on the iPhone app.
+- **iOS**: iOS 16.0+ (Capacitor 9 minimum). WatchConnectivity capability on the iPhone app.
 - **watchOS**: watchOS 9.0+. Companion watch app with **CapgoWatchSDK** (see [Apple Watch setup guide](#apple-watch-setup-guide)).
 - **Android (phone)**: API **24+** (`minSdkVersion` 24 in the plugin `android/build.gradle`). **Google Play services** with Wear OS support. A **paired Wear OS** device or emulator with the companion watch module installed.
 - **Wear OS (watch module)**: Same **`applicationId`** as the phone app, signed with the same key. Gradle dependency `com.google.android.gms:play-services-wearable:20.0.1` (same version as the plugin). Advertise capability **`capgo_watch`** so `getInfo().isWatchAppInstalled` works. You can change the capability name with `plugins.CapgoWatch.capability` in `capacitor.config.ts`. Prefer the Kotlin SDK in `watch-sdk/wearos` (see `watch-sdk/wearos/README.md`).
