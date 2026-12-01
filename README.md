@@ -119,7 +119,7 @@ npx cap sync
 
 - **iOS**: iOS 16.0+ (Capacitor 9 minimum). WatchConnectivity capability on the iPhone app.
 - **watchOS**: watchOS 9.0+. Companion watch app with **CapgoWatchSDK** (see [Apple Watch setup guide](#apple-watch-setup-guide)).
-- **Android (phone)**: API **24+** (`minSdkVersion` 24 in the plugin `android/build.gradle`). **Google Play services** with Wear OS support. A **paired Wear OS** device or emulator with the companion watch module installed.
+- **Android (phone)**: API **26+** (`minSdkVersion` 26 in the plugin `android/build.gradle`). **Google Play services** with Wear OS support. A **paired Wear OS** device or emulator with the companion watch module installed.
 - **Wear OS (watch module)**: Same **`applicationId`** as the phone app, signed with the same key. Gradle dependency `com.google.android.gms:play-services-wearable:20.0.1` (same version as the plugin). Advertise capability **`capgo_watch`** so `getInfo().isWatchAppInstalled` works. You can change the capability name with `plugins.CapgoWatch.capability` in `capacitor.config.ts`. Prefer the Kotlin SDK in `watch-sdk/wearos` (see `watch-sdk/wearos/README.md`).
 - **Hardware**: Real Apple Watch recommended for iOS (simulators do not support WatchConnectivity). Wear OS can be tested on emulators with phone + watch pairing.
 
@@ -471,7 +471,7 @@ dependencies {
 }
 ```
 
-The Wear module should target at least **minSdk 24** to align with the plugin.
+The Wear module should target at least **minSdk 26** to align with the plugin.
 
 ### Step 3: Advertise the `capgo_watch` capability
 
