@@ -1,8 +1,12 @@
-# @capgo/capacitor-watch: Apple Watch + Wear OS
+# Capacitor Watch Plugin: Apple Watch and Wear OS
+
+<a id="capgocapacitor-watch-apple-watch--wear-os"></a>
 
 **`@capgo/capacitor-watch`**: Capacitor 9 plugin for bidirectional phone and watch messaging on **iOS (Apple Watch)** and **Android (Wear OS)**.
 
 Talk to a companion watch app from your Capacitor app: send messages, sync state and receive replies, with Apple Watch on iOS and Wear OS on Android.
+
+`@capgo/capacitor-watch` is a Capacitor plugin for iOS (Apple Watch via WatchConnectivity and CapgoWatchSDK) and Android (Wear OS via Wearable Data Layer), usable in Ionic and plain Capacitor apps; watch messaging is not available on web.
 
 <a href="https://capgo.app/?ref=plugin_watch"><img src="https://capgo.app/readme-banner.svg?repo=Cap-go/capacitor-watch" alt="Capgo - Build Capacitor apps with AI, ship updates instantly" /></a>
 
@@ -67,9 +71,13 @@ Essential for health apps, fitness trackers, remote controls, and any Capacitor 
 
 ## Documentation
 
-The most complete doc is available here: https://capgo.app/docs/plugins/watch/
+Read the full [Capacitor Watch plugin documentation](https://capgo.app/docs/plugins/watch/) and [getting started guide](https://capgo.app/docs/plugins/watch/getting-started/) on the Capgo docs.
 
-## Compatibility
+<a id="compatibility"></a>
+
+## Capacitor version compatibility
+
+v8 users: see [Migrating from v8 to v9](#migrating-from-v8-to-v9).
 
 | Plugin version | Capacitor compatibility | Maintained |
 | -------------- | ----------------------- | ---------- |
@@ -81,20 +89,9 @@ The most complete doc is available here: https://capgo.app/docs/plugins/watch/
 
 > **Note:** The major version of this plugin follows the major version of Capacitor. Use the version that matches your Capacitor installation (e.g., plugin v9 for Capacitor 9). Only the latest major version is actively maintained.
 
-## Migrating from v8 to v9
+<a id="install"></a>
 
-v9 of `@capgo/capacitor-watch` targets Capacitor 9. Update Capacitor and this plugin together, then sync the native projects:
-
-```bash
-npm install @capacitor/core@^9.0.0 @capacitor/cli@^9.0.0 @capacitor/ios@^9.0.0 @capacitor/android@^9.0.0 @capgo/capacitor-watch@^9.0.0
-npx cap sync
-```
-
-Capacitor 9 needs Node.js 24+, iOS 16+ (Xcode 27) and Android minSdk 26 / compileSdk 37. Follow the official [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) for the app side changes.
-
-No plugin API was removed: the JavaScript API of v9 is the same as v8.
-
-## Install
+## Install the Capacitor Watch plugin
 
 You can use our AI-Assisted Setup to install the plugin. Add the Capgo skills to your AI tool using the following command:
 
@@ -182,7 +179,7 @@ Your iOS app needs specific capabilities to communicate with Apple Watch.
 2. Go to the **Signing & Capabilities** tab
 3. Click the **+ Capability** button
 
-<img src="https://raw.githubusercontent.com/ionic-team/CapacitorWatch/main/img/add-capability.png" alt="Add capability in Xcode" width="600">
+<img src="https://raw.githubusercontent.com/ionic-team/CapacitorWatch/main/img/add-capability.png" alt="Add capability in Xcode" width="300">
 
 4. Add the following capabilities:
    - **Background Modes** - Enable "Background fetch" and "Remote notifications"
@@ -190,7 +187,7 @@ Your iOS app needs specific capabilities to communicate with Apple Watch.
 
 Your capabilities should look like this when complete:
 
-<img src="https://raw.githubusercontent.com/ionic-team/CapacitorWatch/main/img/capabilities-final.png" alt="Final capabilities configuration" width="600">
+<img src="https://raw.githubusercontent.com/ionic-team/CapacitorWatch/main/img/capabilities-final.png" alt="Final capabilities configuration" width="300">
 
 ### Step 3: Configure AppDelegate.swift
 
@@ -223,7 +220,7 @@ Now create the watchOS companion app:
 2. Select **watchOS** tab
 3. Choose **App** and click Next
 
-<img src="https://raw.githubusercontent.com/ionic-team/CapacitorWatch/main/img/target-watch.png" alt="Create watch target" width="600">
+<img src="https://raw.githubusercontent.com/ionic-team/CapacitorWatch/main/img/target-watch.png" alt="Create watch target" width="300">
 
 4. Configure the watch app:
    - **Product Name**: Your app name (e.g., "MyApp Watch")
@@ -232,7 +229,7 @@ Now create the watchOS companion app:
    - **Language**: Swift
    - **User Interface**: SwiftUI
 
-<img src="https://raw.githubusercontent.com/ionic-team/CapacitorWatch/main/img/watch-target-options.png" alt="Watch target options" width="600">
+<img src="https://raw.githubusercontent.com/ionic-team/CapacitorWatch/main/img/watch-target-options.png" alt="Watch target options" width="300">
 
 ### Step 5: Add the CapgoWatchSDK Package
 
@@ -242,24 +239,24 @@ The watch app needs our SDK to communicate with the phone. Add it as a Swift Pac
 2. Go to **Package Dependencies** tab
 3. Click the **+** button to add a package
 
-<img src="https://raw.githubusercontent.com/ionic-team/CapacitorWatch/main/img/spm-project-dependancies.png" alt="Project package dependencies" width="600">
+<img src="https://raw.githubusercontent.com/ionic-team/CapacitorWatch/main/img/spm-project-dependancies.png" alt="Project package dependencies" width="300">
 
 4. Click on the plus button to add a package
 
-<img src="./docs/plus_button.png" alt="Plus button" width="600">
+<img src="./docs/plus_button.png" alt="Plus button" width="300">
 
 5. Click **Add Package**
 
 
-<img src="./docs/add_watch_sdk.png" alt="Add local SPM package" width="600">
+<img src="./docs/add_watch_sdk.png" alt="Add local SPM package" width="300">
 
 6. When prompted, select **CapgoWatchSDK** and add it to your **Watch App target** (not the main app)
 
-<img src="./docs/target.png" alt="Pick target for package" width="600">
+<img src="./docs/target.png" alt="Pick target for package" width="300">
 
 After adding, your package dependencies should show the CapgoWatchSDK:
 
-<img src="./docs/added.png" alt="SPM finished" width="600">
+<img src="./docs/added.png" alt="SPM finished" width="300">
 
 ### Step 6: Fix the build for main app
 
@@ -271,11 +268,11 @@ Right now, your main app is missing the CapgoWatchSDK. We need to add it to the 
 4. Scroll to `Frameworks, Libraries, and Embedded Content`
 5. Click the plus button to add a framework
 
-<img src="./docs/add_framework.png" alt="Add framework" width="600">
+<img src="./docs/add_framework.png" alt="Add framework" width="300">
 
 6. Click on the `CapgoWatchSDK` framework and click `Add`
 
-<img src="./docs/add_framework_2.png" alt="Add framework" width="600">
+<img src="./docs/add_framework_2.png" alt="Add framework" width="300">
 
 ### Step 7: Configure the Watch App
 
@@ -1074,7 +1071,24 @@ struct StatusView: View {
 }
 ```
 
-## API
+<a id="migrating-from-v8-to-v9"></a>
+
+## Migrating from v8 to v9
+
+v9 of `@capgo/capacitor-watch` targets Capacitor 9. Update Capacitor and this plugin together, then sync the native projects:
+
+```bash
+npm install @capacitor/core@^9.0.0 @capacitor/cli@^9.0.0 @capacitor/ios@^9.0.0 @capacitor/android@^9.0.0 @capgo/capacitor-watch@^9.0.0
+npx cap sync
+```
+
+Capacitor 9 needs Node.js 24+, iOS 16+ (Xcode 27) and Android minSdk 26 / compileSdk 37. Follow the official [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) for the app side changes.
+
+No plugin API was removed: the JavaScript API of v9 is the same as v8.
+
+<a id="api"></a>
+
+## Capacitor Watch plugin API
 
 <docgen-index>
 
