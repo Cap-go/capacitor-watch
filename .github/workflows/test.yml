@@ -60,6 +60,8 @@ jobs:
         with:
           distribution: 'zulu'
           java-version: '21'
+      - name: Check Java 21
+        uses: Cap-go/.github/actions/check-java-21@main
       - name: Build
         id: build_code
         run: bun run verify:android
@@ -85,6 +87,10 @@ jobs:
         with:
           distribution: 'zulu'
           java-version: '21'
+      - name: Check Java 21 (Wear OS SDK)
+        uses: Cap-go/.github/actions/check-java-21@main
+        with:
+          gradle-path: watch-sdk/wearos/build.gradle
       - name: Build Wear OS Kotlin SDK
         run: bash ./scripts/verify-wearos.sh
 
